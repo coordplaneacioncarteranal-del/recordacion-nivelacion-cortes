@@ -234,7 +234,7 @@
             </div>
             <div class="obj-item">
               <div class="obj-q">❓ "¿Por qué cambió el valor de mi cuota para 2027?"</div>
-              <div class="obj-a">A partir del 1.° de enero de 2027 aplica la actualización tarifaria anual autorizada para garantizar la cobertura integral de su plan. Aprovechamos este mismo contacto para ajustar su fecha límite y evitar que vuelva a aparecer en atraso. *(Nota: afiliaciones de sep–dic 2026 no tienen incremento automático).*</div>
+              <div class="obj-a">A partir del 1.° de enero de 2027 aplica la actualización tarifaria anual autorizada para garantizar la cobertura integral de su plan. Aprovechamos este mismo contacto para ajustar su fecha límite y evitar atrasos o inconvenientes en la prestación del servicio exequial. *(Nota: afiliaciones de sep–dic 2026 no tienen incremento automático).*</div>
             </div>
           </div>
         </div>
@@ -399,7 +399,7 @@ function renderGuion(sel) {
 `Buenos días/tardes Sr(a). ${r.nom}, le saluda [Tu Nombre] del Departamento de Cartera de Jardines del Renacer, respecto a su contrato ${r.id}.
 
 1️⃣ MOTIVO DE LA LLAMADA (BENEFICIO):
-Hemos revisado su historial de pagos y notamos que actualmente su factura vence el día ${r.diaPh} de cada mes, pero normalmente usted realiza sus pagos alrededor del día ${r.diaTipico}. Para que usted nunca vuelva a aparecer en atraso ni reciba recordatorios antes de recibir su ingreso, queremos nivelar su fecha límite de pago al CORTE DÍA ${sel.corte} de cada mes.
+Hemos revisado su historial de pagos y notamos que actualmente su mensualidad vence el día ${r.diaPh} de cada mes, pero normalmente usted realiza sus pagos alrededor del día ${r.diaTipico}. Para evitar atrasos o inconvenientes en la prestación del servicio exequial, queremos nivelar su fecha límite de pago al CORTE DÍA ${sel.corte} de cada mes.
 
 2️⃣ EXPLICACIÓN DEL PRORRATEO (POR ÚNICA VEZ):
 Para pasar su fecha límite del día ${r.diaPh} al día ${sel.corte}, solo se realiza un ajuste proporcional de ${sel.dias} días por única vez (${fmtCOP(sel.prorrateo)}), para que su cobertura quede continua sin interrupciones.
@@ -417,7 +417,7 @@ ${incNota}
     document.getElementById('scriptBox').textContent =
 `Hola ${r.nom} 👋, te saludamos de *Jardines del Renacer* (Contrato *${r.id}*).
 
-Queremos ayudarte a evitar atrasos innecesarios ajustando tu fecha límite de pago (actualmente el día *${r.diaPh}*) al *Corte día ${sel.corte}* de cada mes, para que coincida mejor con tu fecha habitual de pago 📅.
+Queremos ayudarte a evitar atrasos o inconvenientes en la prestación del servicio exequial ajustando la fecha límite de tu mensualidad (actualmente el día *${r.diaPh}*) al *Corte día ${sel.corte}* de cada mes, para que coincida mejor con tu fecha habitual de pago 📅.
 
 📌 *Detalle de tu nivelación (única vez):*
 • Cuota mensual 2027: *${fmtCOP(r.cuota27)}*
