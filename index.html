@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campaña Recordación y Prorrateo — Jardines del Renacer</title>
+<style>
+  :root {
+    --navy: #0f294a;
+    --blue: #1d4ed8;
+    --blue-light: #eff6ff;
+    --teal: #0d9488;
+    --green: #16a34a;
+    --green-bg: #dcfce7;
+    --amber: #d97706;
+    --amber-bg: #fef3c7;
+    --slate: #334155;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --bg: #f8fafc;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body { background: var(--bg); color: var(--slate); line-height: 1.5; padding: 16px; }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  .header {
+    background: linear-gradient(135deg, var(--navy) 0%, #1e3a8a 100%);
+    color: #fff; padding: 20px 24px; border-radius: 14px; margin-bottom: 18px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    box-shadow: 0 6px 20px rgba(15, 41, 74, 0.15);
+  }
+  .header h1 { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.01em; }
+  .header p { font-size: 0.85rem; color: #cbd5e1; margin-top: 3px; }
+  .badge-status { background: rgba(255,255,255,0.14); padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+
+  .search-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+  }
+  .search-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .search-input {
+    flex: 1; min-width: 240px; padding: 12px 16px; font-size: 1rem;
+    border: 2px solid #cbd5e1; border-radius: 10px; outline: none; transition: border .15s;
+  }
+  .search-input:focus { border-color: var(--blue); }
+  .btn {
+    padding: 12px 20px; border: none; border-radius: 10px; font-weight: 600;
+    cursor: pointer; font-size: 0.92rem; transition: all .15s; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-primary { background: var(--blue); color: #fff; }
+  .btn-primary:hover { background: #1e40af; }
+  .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid #cbd5e1; }
+  .btn-outline:hover { background: var(--blue-light); border-color: var(--blue); }
+  .btn-green { background: var(--green); color: #fff; }
+  .btn-green:hover { background: #15803d; }
+
+  .grid-2 { display: grid; grid-template-columns: 1.05fr 1fr; gap: 18px; }
+  @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.03); margin-bottom: 18px;
+  }
+  .card-title {
+    font-size: 0.95rem; font-weight: 700; color: var(--navy); margin-bottom: 12px;
+    padding-bottom: 8px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;
+  }
+
+  .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 600px) { .info-grid { grid-template-columns: repeat(2, 1fr); } }
+  .info-box { background: var(--bg); padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); }
+  .info-box .lbl { font-size: 0.72rem; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .info-box .val { font-size: 0.98rem; font-weight: 700; color: var(--navy); margin-top: 2px; }
+
+  .cycles-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 12px 0; }
+  @media (max-width: 640px) { .cycles-grid { grid-template-columns: repeat(2, 1fr); } }
+  .cycle-btn {
+    border: 2px solid var(--border); background: #fff; border-radius: 10px; padding: 12px 10px;
+    text-align: center; cursor: pointer; transition: all .15s; position: relative;
+  }
+  .cycle-btn:hover { border-color: var(--blue); background: var(--blue-light); }
+  .cycle-btn.active { border-color: var(--blue); background: var(--blue-light); box-shadow: 0 0 0 3px rgba(29,78,216,0.12); }
+  .cycle-btn .rec-tag {
+    position: absolute; top: -9px; left: 50%; transform: translateX(-50%);
+    background: var(--green); color: #fff; font-size: 0.65rem; font-weight: 700;
+    padding: 2px 7px; border-radius: 999px; white-space: nowrap;
+  }
+  .cycle-btn .c-name { font-size: 1.05rem; font-weight: 800; color: var(--navy); }
+  .cycle-btn .c-days { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+  .cycle-btn .c-total { font-size: 0.92rem; font-weight: 700; color: var(--blue); margin-top: 6px; }
+  .cycle-btn .c-pro { font-size: 0.72rem; color: var(--teal); }
+
+  .highlight-pay {
+    background: linear-gradient(135deg, #eff6ff 0%, #dcfce7 100%);
+    border: 1.5px solid #86efac; border-radius: 12px; padding: 14px 16px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; text-align: center;
+  }
+  .highlight-pay .hl-lbl { font-size: 0.74rem; color: #166534; font-weight: 700; text-transform: uppercase; }
+  .highlight-pay .hl-val { font-size: 1.25rem; font-weight: 800; color: var(--navy); margin-top: 2px; }
+  .highlight-pay .hl-big { color: #15803d; font-size: 1.38rem; }
+
+  .script-box {
+    background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px;
+    padding: 14px; font-size: 0.9rem; white-space: pre-wrap; color: #1e293b; max-height: 360px; overflow-y: auto;
+  }
+  .tabs { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border);
+    background: #fff; font-size: 0.84rem; font-weight: 600; cursor: pointer; color: var(--slate);
+  }
+  .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  .obj-item { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; background: #fff; }
+  .obj-q { font-weight: 700; color: var(--navy); font-size: 0.86rem; margin-bottom: 4px; }
+  .obj-a { font-size: 0.84rem; color: var(--slate); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-top: 8px; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { background: var(--bg); color: var(--navy); font-weight: 700; }
+  tr.selected-row { background: var(--blue-light); font-weight: 700; }
+
+  .manual-panel { display: none; background: #fffbeb; border: 1px solid #fcd34d; border-radius: 10px; padding: 14px; margin-top: 12px; }
+  .manual-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 8px; }
+  @media (max-width: 700px) { .manual-grid { grid-template-columns: repeat(2, 1fr); } }
+  .manual-grid input { width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.9rem; }
+  .toast {
+    position: fixed; bottom: 20px; right: 20px; background: var(--navy); color: #fff;
+    padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 0.88rem;
+    display: none; box-shadow: 0 6px 18px rgba(0,0,0,0.2); z-index: 99;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div>
+      <h1>📞 Campaña Recordación & Calculadora de Prorrateo (Cortes 1, 8, 18 y 30)</h1>
+      <p>Nivelación de Cartera MEDIOS + Incremento Tarifario 2027 — Jardines del Renacer</p>
+    </div>
+    <div class="badge-status" id="dbStatus">Cargando base...</div>
+  </div>
+
+  <div class="search-card">
+    <div class="search-row">
+      <input type="text" id="qInput" class="search-input" placeholder="Pega aquí el Número de Contrato o Cédula del cliente y presiona Enter..." autocomplete="off">
+      <button class="btn btn-primary" onclick="buscar()">🔍 Consultar Contrato</button>
+      <button class="btn btn-outline" onclick="toggleManual()">🧮 Calculadora Manual</button>
+    </div>
+    <div id="searchMsg" style="margin-top:8px; font-size:0.86rem; color:var(--muted);"></div>
+
+    <div class="manual-panel" id="manualPanel">
+      <div style="font-weight:700; color:#92400e; font-size:0.88rem;">🧮 Simulador Manual (si el contrato no está en la base de migración)</div>
+      <div class="manual-grid">
+        <div><label style="font-size:0.75rem;font-weight:600;">Nombre Cliente</label><input id="mNom" placeholder="Ej: María Pérez"></div>
+        <div><label style="font-size:0.75rem;font-weight:600;">No. Contrato</label><input id="mId" placeholder="Ej: 804039"></div>
+        <div><label style="font-size:0.75rem;font-weight:600;">Día PAGOHASTA actual (1-31)</label><input id="mDiaPh" type="number" min="1" max="31" value="12"></div>
+        <div><label style="font-size:0.75rem;font-weight:600;">Cuota 2027 ($)</label><input id="mCuota27" type="number" value="38000"></div>
+      </div>
+      <button class="btn btn-primary" style="margin-top:10px; padding:8px 14px; font-size:0.84rem;" onclick="aplicarManual()">Calcular todos los ciclos</button>
+    </div>
+  </div>
+
+  <div id="resultArea" style="display:none;">
+    <div class="card">
+      <div class="card-title">
+        <span>👤 Datos del Cliente y Comportamiento de Pago 2026</span>
+        <span id="badgeOla" style="font-size:0.78rem; padding:4px 10px; border-radius:999px; background:var(--green-bg); color:#166534;"></span>
+      </div>
+      <div class="info-grid">
+        <div class="info-box"><div class="lbl">Titular</div><div class="val" id="vNom">-</div></div>
+        <div class="info-box"><div class="lbl">Contrato / Cédula</div><div class="val" id="vIdCed">-</div></div>
+        <div class="info-box"><div class="lbl">Regional / Atraso Actual</div><div class="val" id="vRegAtr">-</div></div>
+        <div class="info-box"><div class="lbl">PAGOHASTA Actual (Vence día)</div><div class="val" id="vPh">-</div></div>
+        <div class="info-box"><div class="lbl">Día Real en que Paga (2026)</div><div class="val" id="vDiaReal">-</div></div>
+        <div class="info-box"><div class="lbl">Cuota 2026 → Cuota 2027</div><div class="val" id="vCuotas">-</div></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <div class="card">
+          <div class="card-title">
+            <span>📅 Selecciona el Ciclo de Corte (Opción B + Corte 1)</span>
+            <span style="font-size:0.76rem; color:var(--muted);">Haz clic si el cliente elige otra fecha</span>
+          </div>
+          <div class="cycles-grid" id="cyclesGrid"></div>
+
+          <div class="highlight-pay">
+            <div>
+              <div class="hl-lbl">Cuota 2027</div>
+              <div class="hl-val" id="hlCuota27">$0</div>
+            </div>
+            <div>
+              <div class="hl-lbl" id="hlProLbl">Prorrateo (0 días)</div>
+              <div class="hl-val" id="hlProrrateo">$0</div>
+            </div>
+            <div>
+              <div class="hl-lbl">Total a Pagar Mes Nivelación</div>
+              <div class="hl-val hl-big" id="hlTotal">$0</div>
+            </div>
+          </div>
+
+          <table id="compTable">
+            <thead>
+              <tr><th>Corte</th><th>Días Corrimiento</th><th>Prorrateo</th><th>Total a Pagar</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="card-title">
+            <span>💬 Guion Dinámico para el Asesor</span>
+            <button class="btn btn-green" style="padding:6px 12px; font-size:0.8rem;" onclick="copiarGuion()">📋 Copiar Guion</button>
+          </div>
+          <div class="tabs">
+            <button class="tab-btn active" id="tabLlamada" onclick="setTab('llamada')">📞 Guion Llamada</button>
+            <button class="tab-btn" id="tabWa" onclick="setTab('whatsapp')">💚 Mensaje WhatsApp</button>
+            <button class="tab-btn" id="tabObj" onclick="setTab('objeciones')">🛡️ Manejo Objeciones</button>
+          </div>
+          <div id="scriptContainer">
+            <div class="script-box" id="scriptBox"></div>
+          </div>
+          <div id="objContainer" style="display:none;">
+            <div class="obj-item">
+              <div class="obj-q">❓ "¿Por qué me cobran prorrateo si yo siempre pago?"</div>
+              <div class="obj-a">Sr./Sra., no es un cobro adicional ni una multa: es únicamente el valor proporcional de los días exactos entre su fecha de vencimiento actual y la nueva fecha límite que usted eligió, para que su cobertura quede continua sin huecos y desde el próximo mes usted pague siempre su cuota normal fija el día que mejor le conviene.</div>
+            </div>
+            <div class="obj-item">
+              <div class="obj-q">❓ "¿Puedo escoger otra fecha que no sea la que me sugieren?"</div>
+              <div class="obj-a">¡Por supuesto! Manejamos 4 fechas límite fijas pensadas en las quincenas y pagos en Colombia: <b>día 1, día 8, día 18 o día 30</b> de cada mes. Dígame cuál se acomoda mejor a cuando recibe su ingreso y aquí mismo le doy el valor exacto.</div>
+            </div>
+            <div class="obj-item">
+              <div class="obj-q">❓ "¿Por qué cambió el valor de mi cuota para 2027?"</div>
+              <div class="obj-a">A partir del 1.° de enero de 2027 aplica la actualización tarifaria anual autorizada para garantizar la cobertura integral de su plan. Aprovechamos este mismo contacto para ajustar su fecha límite y evitar que vuelva a aparecer en atraso. *(Nota: afiliaciones de sep–dic 2026 no tienen incremento automático).*</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">✅ Guion copiado al portapapeles</div>
+
+<script>
+const CORTES = [1, 8, 18, 30];
+let byId = new Map();
+let byCed = new Map();
+let currentRec = null;
+let selectedCorte = 18;
+let currentTab = 'llamada';
+
+const fmtCOP = n => '$' + Math.round(n || 0).toLocaleString('es-CO');
+const normKey = s => String(s || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+
+fetch('datos_recordacion.json')
+  .then(r => r.json())
+  .then(data => {
+    data.forEach(row => {
+      const kId = normKey(row[0]);
+      const kCed = normKey(row[1]).replace(/^0+/, '');
+      byId.set(kId, row);
+      if (kCed && !byCed.has(kCed)) byCed.set(kCed, row);
+    });
+    document.getElementById('dbStatus').textContent = `✅ ${data.length.toLocaleString('es-CO')} contratos cargados`;
+  })
+  .catch(() => {
+    document.getElementById('dbStatus').textContent = '⚠️ Modo Manual (sin JSON)';
+    document.getElementById('manualPanel').style.display = 'block';
+  });
+
+document.getElementById('qInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') buscar();
+});
+
+function toggleManual() {
+  const el = document.getElementById('manualPanel');
+  el.style.display = el.style.display === 'block' ? 'none' : 'block';
+}
+
+function buscar() {
+  const raw = document.getElementById('qInput').value;
+  const k = normKey(raw);
+  const kNo0 = k.replace(/^0+/, '');
+  const msg = document.getElementById('searchMsg');
+  if (!k) { msg.textContent = 'Ingresa un número de contrato o cédula.'; return; }
+
+  let rec = byId.get(k) || byId.get(kNo0) || byCed.get(kNo0);
+  if (!rec) {
+    msg.innerHTML = `⚠️ No se encontró <b>${raw}</b> en la base de migración MEDIOS (puede que ya esté alineado o sea otro canal). Usa la <b>Calculadora Manual</b> arriba para simularle los 4 ciclos al instante.`;
+    document.getElementById('manualPanel').style.display = 'block';
+    document.getElementById('mId').value = raw.trim();
+    return;
+  }
+  msg.textContent = '';
+  document.getElementById('manualPanel').style.display = 'none';
+  cargarRegistro({
+    id: rec[0], ced: rec[1], nom: rec[2], reg: rec[3], atraso: rec[4],
+    ph: rec[5], diaPh: rec[6], pagos26: rec[7], diaTipico: rec[8], dif: rec[9],
+    corteRec: rec[10], cuota26: rec[11], pctInc: rec[12], cuota27: rec[13], ola: rec[14]
+  });
+}
+
+function aplicarManual() {
+  const nom = document.getElementById('mNom').value.trim() || 'Estimado afiliado';
+  const id = document.getElementById('mId').value.trim() || 'MANUAL';
+  const diaPh = Math.min(31, Math.max(1, parseInt(document.getElementById('mDiaPh').value || '12', 10)));
+  const cuota27 = Math.max(0, parseFloat(document.getElementById('mCuota27').value || '38000'));
+  cargarRegistro({
+    id, ced: 'Manual', nom, reg: 'Simulación Manual', atraso: 0,
+    ph: `Día ${diaPh} de cada mes`, diaPh, pagos26: 0, diaTipico: diaPh, dif: 0,
+    corteRec: 18, cuota26: cuota27, pctInc: 0, cuota27, ola: 'SIMULADOR MANUAL'
+  });
+}
+
+function calcCorte(diaPh, cuota27, corte) {
+  let dias = (corte - diaPh) % 30;
+  if (dias < 0) dias += 30;
+  const prorrateo = Math.round((cuota27 / 30) * dias);
+  const total = Math.round(cuota27 + prorrateo);
+  return { corte, dias, prorrateo, total };
+}
+
+function cargarRegistro(r) {
+  currentRec = r;
+  selectedCorte = r.corteRec || 18;
+  document.getElementById('resultArea').style.display = 'block';
+  document.getElementById('vNom').textContent = r.nom;
+  document.getElementById('vIdCed').textContent = `${r.id} / ${r.ced}`;
+  document.getElementById('vRegAtr').textContent = `${r.reg} (${r.atraso} días atraso)`;
+  document.getElementById('vPh').textContent = `${r.ph} (Día ${r.diaPh})`;
+  document.getElementById('vDiaReal').textContent = r.pagos26 ? `Día ${r.diaTipico} (${r.pagos26} pagos | dif ${r.dif >= 0 ? '+' : ''}${r.dif}d)` : 'Simulación manual';
+  const incTxt = r.pctInc > 0 ? `+${(r.pctInc * 100).toFixed(0)}%` : '0% (Exento)';
+  document.getElementById('vCuotas').textContent = `${fmtCOP(r.cuota26)} → ${fmtCOP(r.cuota27)} (${incTxt})`;
+  document.getElementById('badgeOla').textContent = r.ola || 'NIVELACIÓN CORTES';
+  renderCiclos();
+}
+
+function renderCiclos() {
+  const r = currentRec;
+  const grid = document.getElementById('cyclesGrid');
+  const tbody = document.querySelector('#compTable tbody');
+  grid.innerHTML = '';
+  tbody.innerHTML = '';
+
+  CORTES.forEach(c => {
+    const calc = calcCorte(r.diaPh, r.cuota27, c);
+    const isRec = c === r.corteRec;
+    const isSel = c === selectedCorte;
+
+    const btn = document.createElement('div');
+    btn.className = 'cycle-btn' + (isSel ? ' active' : '');
+    btn.onclick = () => { selectedCorte = c; renderCiclos(); };
+    btn.innerHTML = `
+      ${isRec ? '<span class="rec-tag">⭐ RECOMENDADO</span>' : ''}
+      <div class="c-name">Corte ${c}</div>
+      <div class="c-days">+${calc.dias} días ajuste</div>
+      <div class="c-total">${fmtCOP(calc.total)}</div>
+      <div class="c-pro">Prorrateo: ${fmtCOP(calc.prorrateo)}</div>
+    `;
+    grid.appendChild(btn);
+
+    const tr = document.createElement('tr');
+    if (isSel) tr.className = 'selected-row';
+    tr.style.cursor = 'pointer';
+    tr.onclick = () => { selectedCorte = c; renderCiclos(); };
+    tr.innerHTML = `<td>Corte día ${c} ${isRec ? '⭐' : ''}</td><td>${calc.dias} días</td><td>${fmtCOP(calc.prorrateo)}</td><td>${fmtCOP(calc.total)}</td>`;
+    tbody.appendChild(tr);
+  });
+
+  const sel = calcCorte(r.diaPh, r.cuota27, selectedCorte);
+  document.getElementById('hlCuota27').textContent = fmtCOP(r.cuota27);
+  document.getElementById('hlProLbl').textContent = `Prorrateo (${sel.dias} días)`;
+  document.getElementById('hlProrrateo').textContent = fmtCOP(sel.prorrateo);
+  document.getElementById('hlTotal').textContent = fmtCOP(sel.total);
+  renderGuion(sel);
+}
+
+function setTab(t) {
+  currentTab = t;
+  ['tabLlamada','tabWa','tabObj'].forEach(id => document.getElementById(id).classList.remove('active'));
+  document.getElementById(t === 'llamada' ? 'tabLlamada' : (t === 'whatsapp' ? 'tabWa' : 'tabObj')).classList.add('active');
+  document.getElementById('scriptContainer').style.display = t === 'objeciones' ? 'none' : 'block';
+  document.getElementById('objContainer').style.display = t === 'objeciones' ? 'block' : 'none';
+  if (currentRec && t !== 'objeciones') renderGuion(calcCorte(currentRec.diaPh, currentRec.cuota27, selectedCorte));
+}
+
+function renderGuion(sel) {
+  const r = currentRec;
+  const incNota = r.pctInc > 0
+    ? `Adicionalmente, le informamos que a partir del 1.° de enero de 2027 aplica la actualización tarifaria anual autorizada, quedando su cuota mensual en ${fmtCOP(r.cuota27)}.`
+    : `Su plan mantiene la cuota vigente de ${fmtCOP(r.cuota27)} (sin incremento automático para 2027).`;
+
+  if (currentTab === 'llamada') {
+    document.getElementById('scriptBox').textContent =
+`Buenos días/tardes Sr(a). ${r.nom}, le saluda [Tu Nombre] del Departamento de Cartera de Jardines del Renacer, respecto a su contrato ${r.id}.
+
+1️⃣ MOTIVO DE LA LLAMADA (BENEFICIO):
+Hemos revisado su historial de pagos y notamos que actualmente su factura vence el día ${r.diaPh} de cada mes, pero normalmente usted realiza sus pagos alrededor del día ${r.diaTipico}. Para que usted nunca vuelva a aparecer en atraso ni reciba recordatorios antes de recibir su ingreso, queremos nivelar su fecha límite de pago al CORTE DÍA ${sel.corte} de cada mes.
+
+2️⃣ EXPLICACIÓN DEL PRORRATEO (POR ÚNICA VEZ):
+Para pasar su fecha límite del día ${r.diaPh} al día ${sel.corte}, solo se realiza un ajuste proporcional de ${sel.dias} días por única vez (${fmtCOP(sel.prorrateo)}), para que su cobertura quede continua sin interrupciones.
+${incNota}
+
+3️⃣ RESUMEN DE PAGO MES DE NIVELACIÓN:
+• Cuota mensual 2027: ${fmtCOP(r.cuota27)}
+• Ajuste proporcional (${sel.dias} días): ${fmtCOP(sel.prorrateo)}
+• TOTAL ÚNICO MES DE NIVELACIÓN: ${fmtCOP(sel.total)}
+👉 A partir del mes siguiente, usted pagará únicamente su cuota fija de ${fmtCOP(r.cuota27)} con fecha límite el día ${sel.corte} de cada mes.
+
+4️⃣ CIERRE FLEXIBLE:
+¿Le queda cómodo el Corte día ${sel.corte}, o prefiere que lo acomodemos a otra de nuestras fechas fijas (día 1, 8, 18 o 30)?`;
+  } else {
+    document.getElementById('scriptBox').textContent =
+`Hola ${r.nom} 👋, te saludamos de *Jardines del Renacer* (Contrato *${r.id}*).
+
+Queremos ayudarte a evitar atrasos innecesarios ajustando tu fecha límite de pago (actualmente el día *${r.diaPh}*) al *Corte día ${sel.corte}* de cada mes, para que coincida mejor con tu fecha habitual de pago 📅.
+
+📌 *Detalle de tu nivelación (única vez):*
+• Cuota mensual 2027: *${fmtCOP(r.cuota27)}*
+• Prorrateo proporcional (${sel.dias} días de ajuste del día ${r.diaPh} al ${sel.corte}): *${fmtCOP(sel.prorrateo)}*
+• *Total a pagar en el mes de nivelación:* *${fmtCOP(sel.total)}*
+
+✅ Desde el mes siguiente pagarás siempre tu cuota fija de *${fmtCOP(r.cuota27)}* hasta el *día ${sel.corte}* de cada mes.
+
+Si prefieres otra fecha límite (*día 1, 8, 18 o 30*), respóndenos cuál te queda más cómoda y te enviamos el valor exacto. ¡Gracias por tu confianza! 🌿`;
+  }
+}
+
+function copiarGuion() {
+  const txt = document.getElementById('scriptBox').textContent;
+  navigator.clipboard.writeText(txt).then(() => {
+    const t = document.getElementById('toast');
+    t.style.display = 'block';
+    setTimeout(() => t.style.display = 'none', 2200);
+  });
+}
+</script>
+</body>
+</html>
