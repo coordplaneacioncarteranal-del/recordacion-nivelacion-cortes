@@ -255,6 +255,15 @@ let currentTab = 'llamada';
 
 const fmtCOP = n => '$' + Math.round(n || 0).toLocaleString('es-CO');
 const normKey = s => String(s || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+function formatNombreCorto(raw) {
+  const parts = String(raw || '').trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return 'Afiliado';
+  const tc = w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+  if (parts.length === 1) return tc(parts[0]);
+  if (parts.length === 2) return `${tc(parts[1])} ${tc(parts[0])}`;
+  // Formato PISCO: APELLIDO1 APELLIDO2 NOMBRE1 [NOMBRE2] -> Nombre1 Apellido1
+  return `${tc(parts[2])} ${tc(parts[0])}`;
+}
 
 fetch('datos_recordacion.json')
   .then(r => r.json())
@@ -390,13 +399,14 @@ function setTab(t) {
 
 function renderGuion(sel) {
   const r = currentRec;
+  const nomCorto = formatNombreCorto(r.nom);
   const incNota = r.pctInc > 0
-    ? `Adicionalmente, le informamos que a partir del 1.° de enero de 2027 aplica la actualización tarifaria anual autorizada, quedando su cuota mensual en ${fmtCOP(r.cuota27)}.`
-    : `Su plan mantiene la cuota vigente de ${fmtCOP(r.cuota27)} (sin incremento automático para 2027).`;
+    ? `Adicionalmente, le informamos que a partir del 1.° de enero de 2027 aplica la actualización tarifaria anual autorizada, quedando su mensualidad en ${fmtCOP(r.cuota27)}.`
+    : `Su plan mantiene la mensualidad vigente de ${fmtCOP(r.cuota27)} (sin incremento automático para 2027).`;
 
   if (currentTab === 'llamada') {
     document.getElementById('scriptBox').textContent =
-`Buenos días/tardes Sr(a). ${r.nom}, le saluda [Tu Nombre] del Departamento de Cartera de Jardines del Renacer, respecto a su contrato ${r.id}.
+`Buenos días/tardes Sr(a). ${nomCorto}, le saluda [Tu Nombre] del área de Fidelización de Jardines del Renacer, respecto a su servicio activo ${r.id}.
 
 1️⃣ MOTIVO DE LA LLAMADA (BENEFICIO):
 Hemos revisado su historial de pagos y notamos que actualmente su mensualidad vence el día ${r.diaPh} de cada mes, pero normalmente usted realiza sus pagos alrededor del día ${r.diaTipico}. Para evitar atrasos o inconvenientes en la prestación del servicio exequial, queremos nivelar su fecha límite de pago al CORTE DÍA ${sel.corte} de cada mes.
@@ -406,25 +416,25 @@ Para pasar su fecha límite del día ${r.diaPh} al día ${sel.corte}, solo se re
 ${incNota}
 
 3️⃣ RESUMEN DE PAGO MES DE NIVELACIÓN:
-• Cuota mensual 2027: ${fmtCOP(r.cuota27)}
+• Mensualidad 2027: ${fmtCOP(r.cuota27)}
 • Ajuste proporcional (${sel.dias} días): ${fmtCOP(sel.prorrateo)}
 • TOTAL ÚNICO MES DE NIVELACIÓN: ${fmtCOP(sel.total)}
-👉 A partir del mes siguiente, usted pagará únicamente su cuota fija de ${fmtCOP(r.cuota27)} con fecha límite el día ${sel.corte} de cada mes.
+👉 A partir del mes siguiente, usted pagará únicamente su mensualidad fija de ${fmtCOP(r.cuota27)} con fecha límite el día ${sel.corte} de cada mes.
 
 4️⃣ CIERRE FLEXIBLE:
 ¿Le queda cómodo el Corte día ${sel.corte}, o prefiere que lo acomodemos a otra de nuestras fechas fijas (día 1, 8, 18 o 30)?`;
   } else {
     document.getElementById('scriptBox').textContent =
-`Hola ${r.nom} 👋, te saludamos de *Jardines del Renacer* (Contrato *${r.id}*).
+`Hola ${nomCorto} 👋, te saludamos del *área de Fidelización de Jardines del Renacer* (Servicio activo *${r.id}*).
 
 Queremos ayudarte a evitar atrasos o inconvenientes en la prestación del servicio exequial ajustando la fecha límite de tu mensualidad (actualmente el día *${r.diaPh}*) al *Corte día ${sel.corte}* de cada mes, para que coincida mejor con tu fecha habitual de pago 📅.
 
 📌 *Detalle de tu nivelación (única vez):*
-• Cuota mensual 2027: *${fmtCOP(r.cuota27)}*
+• Mensualidad 2027: *${fmtCOP(r.cuota27)}*
 • Prorrateo proporcional (${sel.dias} días de ajuste del día ${r.diaPh} al ${sel.corte}): *${fmtCOP(sel.prorrateo)}*
 • *Total a pagar en el mes de nivelación:* *${fmtCOP(sel.total)}*
 
-✅ Desde el mes siguiente pagarás siempre tu cuota fija de *${fmtCOP(r.cuota27)}* hasta el *día ${sel.corte}* de cada mes.
+✅ Desde el mes siguiente pagarás siempre tu mensualidad fija de *${fmtCOP(r.cuota27)}* hasta el *día ${sel.corte}* de cada mes.
 
 Si prefieres otra fecha límite (*día 1, 8, 18 o 30*), respóndenos cuál te queda más cómoda y te enviamos el valor exacto. ¡Gracias por tu confianza! 🌿`;
   }
